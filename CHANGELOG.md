@@ -6,6 +6,12 @@ The project has no versioned releases yet, so entries are grouped by date.
 
 ## [Unreleased]
 
+## 2026-11-26
+### Added
+- `minRating` filter in `/movies/search`, passed on to TMDB as `vote_average.gte`. Accepts decimals; values that are not a number or outside 0–10 return 400.
+- `minVotes` filter, passed on to TMDB as `vote_count.gte`, to leave out films with only a handful of votes. Must be a whole number, 0 or higher, otherwise 400.
+- Tests for both filters, checking what is sent to TMDB and that invalid values return 400.
+
 ## 2026-11-25
 ### Added
 - Filters in `/movies/search`, passed on to TMDB: `genre` (as `with_genres`), `decade` (as a release date range, e.g. 1980 gives 1980-01-01 to 1989-12-31) and `language` (as `with_original_language`). Filters can be combined.
