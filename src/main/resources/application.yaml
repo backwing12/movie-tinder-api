@@ -10,7 +10,7 @@ tmdb:
 
 database:
   url: "$DB_URL:jdbc:sqlserver://localhost:1433;databaseName=movietinder;encrypt=true;trustServerCertificate=true"
-  user: "sa"
+  user: "$DB_USERNAME:sa"
   password: "$DB_PASSWORD:"
 
 cache:
