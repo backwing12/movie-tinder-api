@@ -84,8 +84,6 @@ fun Application.configureRouting(
             val genre = call.request.queryParameters["genre"]
             val decadeText = call.request.queryParameters["decade"]
             val decade = decadeText?.toIntOrNull()
-            val startDate = if (decade == null) null else "$decade-01-01"
-            val endDate = if (decade == null) null else "${decade+9}-12-31"
             val language = call.request.queryParameters["language"]
             val minRatingText = call.request.queryParameters["minRating"]
             val minRating = minRatingText?.toDoubleOrNull()
@@ -107,6 +105,8 @@ fun Application.configureRouting(
                 call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Minimum votes must be a whole number, 0 or higher"))
                 return@get
             }
+            val startDate = if (decade == null) null else "$decade-01-01"
+            val endDate = if (decade == null) null else "${decade+9}-12-31"
             try {
                 val response = client.get("https://api.themoviedb.org/3/discover/movie") {
                     parameter("api_key", apiKey)
