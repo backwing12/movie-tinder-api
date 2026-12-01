@@ -6,6 +6,20 @@ The project has no versioned releases yet, so entries are grouped by date.
 
 ## [Unreleased]
 
+## 2026-12-01
+### Added
+- README describing the API: endpoints, filters, error handling, tech stack and how to run it locally. Replaces the Ktor template.
+- Azure Key Vault (`kv-movietinder-vosgraff`, Sweden Central) with the RBAC permission model, holding the secrets `DB-PASSWORD` and `TMDB-API-KEY`.
+- User-assigned managed identity `id-movietinder` with read-only access to the secrets (Key Vault Secrets User), ready to be attached to the Container App so no passwords need to be stored in the app.
+
+## 2026-11-30
+### Added
+- Azure SQL database (serverless, free offer, Sweden Central) with the `movie_cache` table. Tested end to end: the API running locally cached a movie in Azure SQL.
+
+### Changed
+- Database username is configurable through `DB_USERNAME` (defaults to `sa`, which the local Docker setup uses), so the same build can connect to Azure SQL.
+- The date range for `decade` is now calculated after all filters are validated.
+
 ## 2026-11-26
 ### Added
 - `minRating` filter in `/movies/search`, passed on to TMDB as `vote_average.gte`. Accepts decimals; values that are not a number or outside 0–10 return 400.
