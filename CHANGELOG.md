@@ -11,6 +11,9 @@ The project has no versioned releases yet, so entries are grouped by date.
 - README describing the API: endpoints, filters, error handling, tech stack and how to run it locally. Replaces the Ktor template.
 - Azure Key Vault (`kv-movietinder-vosgraff`, Sweden Central) with the RBAC permission model, holding the secrets `DB-PASSWORD` and `TMDB-API-KEY`.
 - User-assigned managed identity `id-movietinder` with read-only access to the secrets (Key Vault Secrets User), ready to be attached to the Container App so no passwords need to be stored in the app.
+- Azure Container Registry (`crmovietindervosgraff`) holding the Docker image. Built locally and pushed with a short-lived token, since ACR Tasks are not available on free credit subscriptions.
+- The API runs in Azure Container Apps (`ca-movietinder`, Sweden Central) over HTTPS. Secrets come from Key Vault through the managed identity, the cache uses Azure SQL, and it scales between 0 and 1 replica.
+- Logging of errors when reading from or writing to the cache, and when TMDB fails. These errors used to be swallowed without a trace, which hid a wrong database password in Azure.
 
 ## 2026-11-30
 ### Added
