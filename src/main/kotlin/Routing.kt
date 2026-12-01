@@ -44,6 +44,7 @@ fun Application.configureRouting(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                call.application.log.warn("Could not read movie $id from the cache", e)
                 null
             }
             if (cached != null) {
@@ -69,12 +70,13 @@ fun Application.configureRouting(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    // lagring feilet, men vi har filmen, så vi gjør ingenting
+                    call.application.log.warn("Could not save movie $id to the cache", e)
                 }
                 call.respondText(body, ContentType.Application.Json, response.status)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                call.application.log.warn("Could not get movie $id from TMDB",e )
                 call.respond(HttpStatusCode.BadGateway, mapOf("error" to "Could not get movie from TMDB"))
             }
         }
